@@ -1,0 +1,469 @@
+@import "tailwindcss";
+
+/* ========== Neo-Brutalist Design System ========== */
+
+@theme {
+  --color-bg: #FBFBFB;
+  --color-ink: #1A1A1A;
+  --color-accent: #FF4F00;
+  --color-accent-hover: #E54700;
+  --color-safe: #00C851;
+  --color-risk: #FFB300;
+  --color-danger: #FF1744;
+  --color-eth: #627EEA;
+  --color-avax: #E84142;
+  --color-polygon: #8247E5;
+  --color-muted: #888888;
+  --color-surface: #F0F0F0;
+  --color-white: #FFFFFF;
+
+  --font-heading: 'Inter Tight', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --shadow-brutal: 4px 4px 0px 0px #1A1A1A;
+  --shadow-brutal-sm: 2px 2px 0px 0px #1A1A1A;
+  --shadow-brutal-accent: 4px 4px 0px 0px #FF4F00;
+}
+
+/* ========== Base Resets ========== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-heading);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  scroll-behavior: auto;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== Typography ========== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ========== Brutal Primitives ========== */
+
+.brutal-border {
+  border: 2px solid var(--color-ink);
+  border-radius: 0px;
+}
+
+.brutal-shadow {
+  box-shadow: var(--shadow-brutal);
+}
+
+.brutal-shadow-sm {
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+.brutal-shadow-accent {
+  box-shadow: var(--shadow-brutal-accent);
+}
+
+/* ========== Brutal Button ========== */
+
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 2px solid var(--color-ink);
+  border-radius: 0px;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-brutal);
+  transition: transform 0s, box-shadow 0s;
+  user-select: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.brutal-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.brutal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.brutal-btn:disabled:active {
+  transform: none;
+  box-shadow: var(--shadow-brutal);
+}
+
+.brutal-btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  border-color: var(--color-ink);
+}
+
+.brutal-btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+.brutal-btn-sm:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ========== Brutal Card ========== */
+
+.brutal-card {
+  border: 2px solid var(--color-ink);
+  border-radius: 0px;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-brutal);
+  padding: 20px;
+}
+
+/* ========== Brutal Input ========== */
+
+.brutal-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: 0px;
+  background-color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--color-ink);
+  outline: none;
+}
+
+.brutal-input:focus {
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+.brutal-input::placeholder {
+  color: var(--color-muted);
+}
+
+/* ========== Brutal Select ========== */
+
+.brutal-select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: 0px;
+  background-color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.brutal-select:focus {
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+/* ========== Brutal Table ========== */
+
+.brutal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.brutal-table th {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+}
+
+.brutal-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #E0E0E0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.brutal-table tr:hover td {
+  background-color: var(--color-surface);
+}
+
+/* ========== Chain Badges ========== */
+
+.chain-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 2px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chain-badge-eth {
+  background-color: var(--color-eth);
+  color: var(--color-white);
+}
+
+.chain-badge-avax {
+  background-color: var(--color-avax);
+  color: var(--color-white);
+}
+
+.chain-badge-polygon {
+  background-color: var(--color-polygon);
+  color: var(--color-white);
+}
+
+/* ========== Tabs ========== */
+
+.brutal-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.brutal-tab {
+  padding: 10px 24px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--color-muted);
+}
+
+.brutal-tab:hover {
+  color: var(--color-ink);
+}
+
+.brutal-tab-active {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
+}
+
+/* ========== Health Factor Indicator ========== */
+
+.health-safe {
+  color: var(--color-safe);
+}
+
+.health-risk {
+  color: var(--color-risk);
+}
+
+.health-danger {
+  color: var(--color-danger);
+}
+
+.health-bar {
+  height: 6px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.health-bar-fill {
+  height: 100%;
+  transition: width 0s;
+}
+
+/* ========== Toast ========== */
+
+.toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 380px;
+}
+
+.toast {
+  padding: 12px 16px;
+  border: 2px solid var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-brutal-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toast-in 0.1s ease-out;
+}
+
+.toast-success {
+  background-color: var(--color-safe);
+  color: var(--color-white);
+}
+
+.toast-error {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+
+.toast-info {
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+@keyframes toast-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* ========== Skeleton ========== */
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface) 25%, #e8e8e8 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s infinite;
+  border: 2px solid #E0E0E0;
+}
+
+@keyframes skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ========== Log Terminal ========== */
+
+.log-terminal {
+  background-color: var(--color-ink);
+  color: #00FF41;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 16px;
+  overflow-y: auto;
+  border: 2px solid var(--color-ink);
+  max-height: 400px;
+}
+
+.log-entry {
+  padding: 3px 0;
+  display: flex;
+  gap: 12px;
+  line-height: 1.6;
+}
+
+.log-timestamp {
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.log-type-deposit {
+  color: var(--color-safe);
+}
+
+.log-type-sync {
+  color: var(--color-risk);
+}
+
+.log-type-credit {
+  color: #00BFFF;
+}
+
+.log-type-borrow {
+  color: var(--color-accent);
+}
+
+.log-type-error {
+  color: var(--color-danger);
+}
+
+/* ========== GSM Sync Indicator ========== */
+
+.gsm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.gsm-synced {
+  background-color: var(--color-safe);
+}
+
+.gsm-syncing {
+  background-color: var(--color-risk);
+  animation: gsm-blink 1s infinite;
+}
+
+.gsm-error {
+  background-color: var(--color-danger);
+}
+
+@keyframes gsm-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ========== Scrollbar ========== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+}
+
+/* ========== Responsive ========== */
+
+@media (max-width: 768px) {
+  .brutal-card {
+    padding: 14px;
+  }
+  
+  .brutal-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}
